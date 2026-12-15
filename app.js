@@ -1,11 +1,15 @@
 // step one: import packages
 const express = require("express");
 const mysql = require("mysql2/promise");
+const dotenv = require("dotenv");
+const cors = require("cors");
+dotenv.config();
 // step two: initialize express
 const app = express();
 // step nine: middleware
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(cors({}));
 // step three: database configuration
 const myDbConnection = mysql.createPool({
   // host: "localhost",
